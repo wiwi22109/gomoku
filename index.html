@@ -97,7 +97,7 @@ p.hint{margin:18px 0 0;font-size:.85rem;color:var(--muted);line-height:1.7}
         var rr=r+D[i][0]*s, cc=c+D[i][1]*s;
         while(inb(rr,cc)&&g(rr,cc)===p){cells.push([rr,cc]);rr+=D[i][0]*s;cc+=D[i][1]*s}
       }
-      if(cells.length>=5) return cells;
+      if(cells.length>=5){cells.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});return cells}
     }
     return null;
   }
